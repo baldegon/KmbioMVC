@@ -1,0 +1,10 @@
+﻿namespace KmbioMVC.Models
+{
+    public class Merchant
+    {
+        public int Id { get; set; }
+        public string? Nombre { get; set; }
+        public string? Categoria { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    }
+}
