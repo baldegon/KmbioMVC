@@ -59,10 +59,7 @@ namespace KmbioMVC.Data.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("Auditorias", t =>
-                        {
-                            t.HasCheckConstraint("CHK_Auditoria_Meta_JSON", "ISJSON([Meta]) = 1 OR [Meta] IS NULL");
-                        });
+                    b.ToTable("Auditorias");
                 });
 
             modelBuilder.Entity("KmbioMVC.Models.Capital", b =>
@@ -190,13 +187,16 @@ namespace KmbioMVC.Data.Migrations
                     b.Property<int>("UserId")
                         .HasColumnType("int");
 
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CategoriaId");
 
                     b.HasIndex("MetodoDePagoId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UsuarioId");
 
                     b.ToTable("Gastos");
                 });
@@ -365,7 +365,7 @@ namespace KmbioMVC.Data.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
@@ -376,15 +376,9 @@ namespace KmbioMVC.Data.Migrations
 
                     b.Property<string>("Username")
                         .IsRequired()
-                        .HasColumnType("nvarchar(450)");
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("Email")
-                        .IsUnique();
-
-                    b.HasIndex("Username")
-                        .IsUnique();
 
                     b.ToTable("Usuarios");
                 });
@@ -624,8 +618,7 @@ namespace KmbioMVC.Data.Migrations
                 {
                     b.HasOne("KmbioMVC.Models.Categoria", "Categoria")
                         .WithMany("Gastos")
-                        .HasForeignKey("CategoriaId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .HasForeignKey("CategoriaId");
 
                     b.HasOne("KmbioMVC.Models.MetodoDePago", "MetodoDePago")
                         .WithMany()
@@ -635,7 +628,7 @@ namespace KmbioMVC.Data.Migrations
 
                     b.HasOne("KmbioMVC.Models.Usuario", "Usuario")
                         .WithMany("Gastos")
-                        .HasForeignKey("UserId")
+                        .HasForeignKey("UsuarioId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

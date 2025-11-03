@@ -1,0 +1,15 @@
+﻿@using KmbioMVC.Models
+
+@{
+   ViewData["Title"] = "Convertibilidad";   
+}
+
+<h1 class="text-center mt-4">Convertidor de Monedas</h1>
+
+<ul>
+    @foreach(var c in Model.Convertibilidad)
+    {
+        <li>@c. </li>
+    }
+    
+</ul>

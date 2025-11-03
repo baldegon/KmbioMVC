@@ -26,15 +26,24 @@ namespace KmbioMVC.Data
         {
             base.OnModelCreating(modelBuilder);
 
+            //Data Seed para probar la APP
+
+            
+
+            // FIN DE DATA SEED PARA PROBAR LA APP
+            // -----------------------------------------------------
+            // estos son los metodos para crear indices y relaciones dentro de la db
+            /*
             // JSON validation
-            modelBuilder.Entity<Auditoria>( t =>
+            modelBuilder.Entity<Auditoria>(t =>
             {
                 t.ToTable(tb =>
                 {
                     tb.HasCheckConstraint("CHK_Auditoria_Meta_JSON", "ISJSON([Meta]) = 1 OR [Meta] IS NULL");
                 });
             });
-
+            
+             * 
             modelBuilder.Entity<Usuario>()
                 .HasIndex(u => u.Username).IsUnique();
 
@@ -52,6 +61,7 @@ namespace KmbioMVC.Data
                 .WithMany(c => c.Gastos)
                 .HasForeignKey(g => g.CategoriaId)
                 .OnDelete(DeleteBehavior.SetNull);
+            */
         }
     }
 }

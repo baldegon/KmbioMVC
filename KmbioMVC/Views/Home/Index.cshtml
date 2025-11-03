@@ -1,8 +1,83 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model KmbioMVC.Models.ViewModels.HomeViewModel
+
+@{
+    ViewData["Title"] = "Dashboard De Finanzas";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h1 class="text-center mt-4">Panel de Kmbio!</h1>
+
+<ul>
+    @foreach (var user in Model.Usuarios)
+    {
+        <li>@user.Username (@user.Email) - Moneda: @user.CurrencyDefault</li>
+    }
+</ul>
+
+<h2>Capital</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Usuario</th>
+            <th>Total</th>
+            <th>Moneda</th>
+            <th>Ultima Actualizacion</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var c in Model.Capital)
+        {
+            <tr>
+                <td>@c.Usuario?.Username</td>
+                <td>@c.CapitalTotal</td>
+                <td>@c.Currency</td>
+                <td>@c.LastUpdate.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2>Gastos Recurrentes</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Usuario</th>
+            <th>Descripcion</th>
+            <th>Monto</th>
+            <th>Moneda</th>
+            <th>Categoria</th>
+            <th>Metodo de Pago</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var g in Model.GastosRecurrentes)
+        {
+            <tr>
+                <td>@g.Usuario?.Username</td>
+                <td>@g.Descripcion</td>
+                <td>@g.Monto</td>
+                <td>@g.Currency</td>
+                <td>@g.Categoria?.Nombre</td>
+                <td>@g.MetodoDePago?.NombreMetodo</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h2>Recomendaciones</h2>
+<ul>
+    @foreach(var r in Model.Recomendaciones)
+    {
+        <li>
+            @r.Usuario.Username -> Inversion Recomendada: @r.TipoDeInversion
+            (Balance: @r.Balance @r.Presupuesto?.Currency)
+        </li>
+    }
+</ul>
+
+<h2>Auditoria de Transacciones</h2>
+<ul>
+    @foreach(var a in Model.Auditorias)
+    {
+        <li>@a.Fecha.ToShortDateString() - @a.Accion: @a.Detalle</li>
+    }
+</ul>
